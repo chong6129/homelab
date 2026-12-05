@@ -54,3 +54,18 @@ integration preserves the distinction rather than treating them as equivalent.
 Decoder/rule files have not been copied into Git because the final live
 configuration is not established. Raw events and endpoint identifiers are
 omitted; only the integration structure and test outcomes are documented.
+
+## 2026-12-04 — Windows SOC validation
+
+Operator-supplied command output and dashboard evidence, not a live audit. Times in the session were Eastern unless the source displayed Pacific or UTC.
+
+- Wazuh manager/indexer/dashboard 4.14.9; agents 002 WIN11-01, 003 DC01 and 004 DC02 active alongside Infra01. Separate windows-workstations and windows-domain-controllers groups; centralized configuration validated and DC synchronization confirmed.
+- Workstation Sysmon already installed; Sysmon64 started on both DCs. Indexed Sysmon-filtered exports contained 35 alerts per DC (70 total); underlying process attribution was not established by the summarized exports.
+- PowerShell module and script-block auditing enabled through a reusable GPO. Local 4103 and 4104 verified on workstation; rule 91815 (level 4, MITRE T1057 Process Discovery) indexed on all three systems after benign Get-Process tests. Raw 4103 forwarding/indexing remains unverified.
+- Workstation EICAR test blocked on access by Defender real-time protection. Event 1116 / rule 62123 (level 12) and event 1117 / rule 62124 (level 3) indexed; quarantine succeeded with zero error code. Detection at 22:30:39, quarantine at 22:31:09; corresponding manager alert timestamps approximately two seconds later. This is a harmless test, not live malware. Routine scan start/finish alerts also verified.
+- DC native security and process creation alerts indexed on both hosts (exports: 15 authentication and 52 process creation alerts); specific Kerberos/NTLM IDs and directory-change SACL coverage still require validation.
+- Manager live memory limit raised to 2.5 GiB with memory-plus-swap limit equal to memory. Utilization fell from 90.82% to 72.67% without a container restart; zero OOM kills reported. Cumulative hard-limit events warrant monitoring. Host reported 4.2 GiB available RAM and 191 GB free disk before adjustment; vulnerability feed accounted for approximately 14 GiB of the queue directory, not evidence of an event backlog.
+- Compose still showed the previous 2 GiB manager limit when checked; editing and validation were requested but not evidenced. Verify persistent settings before recreation.
+- Current containment remains unverified. Do not infer isolation from successful agent connectivity. Keep unknown samples out of the AD environment and retain protective controls.
+
+See [AD audit validation](active-directory.md#2026-12-04--enhanced-audit-baseline) for the policy migration and [roadmap](../docs/Roadmap.md) for remaining checks.
