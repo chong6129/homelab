@@ -68,4 +68,4 @@ Operator-supplied command output and dashboard evidence, not a live audit. Times
 - Compose still showed the previous 2 GiB manager limit when checked; editing and validation were requested but not evidenced. Verify persistent settings before recreation.
 - Current containment remains unverified. Do not infer isolation from successful agent connectivity. Keep unknown samples out of the AD environment and retain protective controls.
 
-See [AD audit validation](active-directory.md#2026-12-04--enhanced-audit-baseline) for the policy migration and [roadmap](../docs/Roadmap.md) for remaining checks.
+See [security monitoring validation](../docs/Security-Monitoring-Validation-2026-12-04.md) for the policy migration and remaining checks.
